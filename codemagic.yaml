@@ -1,0 +1,41 @@
+workflows:
+  android-workflow:
+    name: Android Build
+    max_build_duration: 60
+    instance_type: mac_mini_m1
+
+    environment:
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+
+      groups:
+        - google_play # Si tienes credenciales de Play Store
+
+      vars:
+        PACKAGE_NAME: "com.pakar.cliente_construccion_app"
+
+    scripts:
+      - name: Get Flutter packages
+        script: |
+          flutter packages pub get
+
+      - name: Flutter analyze
+        script: |
+          flutter analyze
+
+      - name: Build Android APK
+        script: |
+          flutter build apk --release
+
+    artifacts:
+      - build/app/outputs/flutter-apk/*.apk
+      - build/app/outputs/bundle/**/*.aab
+
+    publishing:
+      email:
+        recipients:
+          - paredinbot@gmail.com
+        notify:
+          success: true
+          failure: true
